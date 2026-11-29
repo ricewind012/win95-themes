@@ -22,9 +22,10 @@
 
 ## Caveats
 
-1. This theme implies default Fluxer settings, i.e. favorites
+1. This theme only supports default Fluxer settings
 2. These things are not themed because they are stupid duplicates of already existing components:
 
    - All the various popovers (e.g. forum sorting), and tooltips (e.g. message reaction)
    - All the various settings sections/text
    - Guild header popout
+   - Threads view (kind of)
