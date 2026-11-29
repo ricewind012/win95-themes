@@ -66,4 +66,15 @@
 	// Animation
 	opacity: 1;
 	transform: none;
+
+	// hell yeah dude
+	:where(
+		&:not(:has(> [class*="Modal.module__header_"]))
+			> [class*="Modal.module__screenReaderLabel_"]
+	) {
+		all: unset;
+
+		@include window.titlebar($focused-sel: "&");
+		@include window.titlebar-name;
+	}
 }

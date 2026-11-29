@@ -2,7 +2,9 @@
 
 [class*="ActionToolbar.module__item_"] {
 	@include controls.button;
-	@include controls.icon-button;
+	@include controls.icon-button(
+		$selected-sel: "[class*='ActionToolbar.module__active_']"
+	);
 
 	inline-size: unset;
 	padding: 0;

@@ -39,16 +39,6 @@
 	border: none;
 }
 
-[class*="UserProfileModal.module__modalRoot_"] {
-	// hell yeah dude
-	[class*="Modal.module__screenReaderLabel_"] {
-		all: unset;
-
-		@include window.titlebar($focused-sel: "&");
-		@include window.titlebar-name;
-	}
-}
-
 [class*="UserProfileModal.module__noteTextareaBase_"] {
 	@include controls.text-field;
 }

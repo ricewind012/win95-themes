@@ -22,3 +22,8 @@
 		content: "+";
 	}
 }
+
+// Usually seen in tooltips
+[class*="KeybindHint.module__label_"] {
+	color: inherit;
+}

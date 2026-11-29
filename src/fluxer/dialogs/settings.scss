@@ -63,6 +63,12 @@
 	border: none;
 }
 
+[class*="SettingsModalLayout.module__modalRoot_"] {
+	& > [class*="Modal.module__screenReaderLabel_"] {
+		display: none;
+	}
+}
+
 [class*="SettingsModalLayout.module__desktopSidebarInner_"] {
 	padding: var(--dialog-spacing);
 	padding-inline-end: 0;
