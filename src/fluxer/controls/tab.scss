@@ -1,0 +1,20 @@
+@use "shared/tabs";
+
+// s/*/^ to not match SegmentedTabs
+
+// <Scroller> container
+[data-flx="ui.tabs.scroller"] {
+	overflow: visible;
+}
+
+[class^="Tabs.module__container_"] {
+	@include tabs.container;
+
+	border: none;
+}
+
+[class^="Tabs.module__tab_"] {
+	@include tabs.tab($selected-sel: "&[aria-selected='true']");
+
+	font: var(--text-ui);
+}

@@ -1,0 +1,16 @@
+// Fluxer author is high and decided to make his own scrollbars, the scrollbar-*
+// props revert it
+
+:where(*) {
+	scrollbar-color: initial;
+	scrollbar-width: initial;
+}
+
+[class*="Scroller.module__scroller_"] {
+	// Allows overflowing
+	clip-path: none;
+}
+
+[class*="ScrollerTrack.module__track_"] {
+	display: none;
+}

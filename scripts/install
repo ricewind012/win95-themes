@@ -23,6 +23,13 @@ install_firefox() {
 	git switch master
 }
 
+install_fluxer() {
+	# I have no idea where it's stored, so lol
+	link=https://fluxer.com/theme/04d3e82df041ed99
+	yn y 'Open the theme installation link'
+	[ "$REPLY" = y ] && xdg-open "$link"
+}
+
 install_steam() {
 	cp -r "$repo_path" "$XDG_DATA_HOME/Steam/millennium/themes/win95-themes"
 }
