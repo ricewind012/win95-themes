@@ -1,6 +1,6 @@
 @use "shared/controls";
 
-.FormInput.module__input___Sm14SW,
+[class*="FormInput.module__input_"],
 [class*="FormInput.module__textarea_"] {
 	@include controls.text-field;
 
