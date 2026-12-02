@@ -121,7 +121,7 @@
 	@include controls.groupbox;
 
 	margin-block-end: calc(var(--icon-button-height) / 2 + 0.5rem);
-	padding-block-start: calc(var(--icon-button-height) / 2 + 11px);
+	padding-block-start: calc(var(--icon-button-height) / 2 + 13px);
 }
 
 [class*="SettingsSection.module__sectionActions_"] {
@@ -175,6 +175,10 @@
 
 [class*="SettingsTabLayout.module__subsection_"] {
 	@include controls.groupbox;
+
+	&:last-child {
+		margin: 0;
+	}
 }
 
 [class*="UserSettingsModal.module__userProfile_"] {

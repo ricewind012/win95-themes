@@ -181,6 +181,9 @@
 	opacity: 1;
 
 	&:where([aria-pressed]) {
+		--button-img-pos-y: calc(
+			(var(--combobox-button-height) - var(--icon-button-height)) * -1
+		);
 		@include controls.combobox-icon-button(
 			$active-sel: "&[aria-pressed='true']"
 		);

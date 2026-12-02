@@ -2,6 +2,11 @@
 
 // s/*/^ to not match SegmentedTabs
 
+// <Scroller> container
+[data-flx="ui.tabs.scroller"] {
+	overflow: visible;
+}
+
 [class^="Tabs.module__container_"] {
 	@include tabs.container;
 
