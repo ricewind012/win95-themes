@@ -4,12 +4,11 @@
 [class*="FormInput.module__textarea_"] {
 	@include controls.text-field;
 
-	&:where(.FormInput.module__minHeight___Sm14SW) {
+	&:where([class*="FormInput.module__minHeight_"]) {
 		min-block-size: unset;
 	}
 }
 
-// TODO: action buttonS ?
 [class*="FormCombobox.module__actionButtons_"] {
 	display: none;
 }
@@ -22,7 +21,7 @@
 
 [class*="FormCombobox.module__inputGroup_"] {
 	@include controls.combobox(
-		$disabled-sel: ".FormCombobox.module__inputGroupDisabled___VXlraj"
+		$disabled-sel: "[class*='FormCombobox.module__inputGroupDisabled_']"
 	);
 
 	min-block-size: unset;
@@ -42,7 +41,6 @@
 	gap: var(--text-spacing);
 }
 
-// TODO: i can't even look at the code to see when it's disabled holy shit
 [class*="FormInput.module__input_"],
 [class*="FormInput.module__textareaWrapper_"] {
 	@include controls.text-field;

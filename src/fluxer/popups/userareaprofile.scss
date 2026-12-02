@@ -53,8 +53,7 @@
 
 	@include menu.item($selected-sel: "&.hack");
 
-	// TODO
-	[class*="Button.module__iconWrapper___c2Z6YV"] {
+	[class*="Button.module__iconWrapper_"] {
 		justify-content: start;
 	}
 }
