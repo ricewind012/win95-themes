@@ -6,8 +6,8 @@ import postcssFunctions from "postcss-functions";
 import postcssSassParser from "postcss-scss";
 import {
 	appendImportantPlugin,
-	selectorReplacerPlugin,
-} from "steam-theming-utils/postcss-plugins";
+	selectorReplacementPlugin,
+} from "web-app-class-maps/postcss-plugins";
 
 const unquote = (str) => str.replace(/"/g, "");
 
@@ -51,7 +51,12 @@ export default {
 			includePaths: ["src"],
 			silenceDeprecations: ["legacy-js-api", "mixed-decls", "moz-document"],
 		}),
-		selectorReplacerPlugin(),
+		selectorReplacementPlugin({
+			ignore: [
+				"steam/client/desktop/millennium/s",
+				"steam/client/popups/contextmenus/friendsui",
+			],
+		}),
 		appendImportantPlugin({
 			filter: [/^(:where\()?:root/],
 		}),

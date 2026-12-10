@@ -13,7 +13,7 @@
 		"postcss-discard-empty": "^7.0.1",
 		"postcss-functions": "^4.0.2",
 		"postcss-scss": "^4.0.9",
-		"steam-theming-utils": "^3.5.0"
+		"web-app-class-maps": "github:ricewind012/web-app-class-maps"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.7",
