@@ -10,10 +10,6 @@ log() {
 	printf '\033[32;0;1m%s\033[m\n' "$1" >&2
 }
 
-git_branch_exists() {
-	git show-ref --verify --quiet "refs/heads/$1"
-}
-
 if [ "$GITHUB_ACTIONS" != true ]; then
 	log 'this script is ci-only'
 	exit 2
@@ -50,7 +46,8 @@ set -x
 # Commit dist to... the dist branch.
 rm -rf "$TMPDIR/$DIST_DIR"
 mv "$DIST_DIR" "$TMPDIR"
-git_branch_exists "$DIST_BRANCH" || checkout_opts='--orphan' # for first run
+git stash push
+git fetch origin "$DIST_BRANCH" 2>/dev/null || checkout_opts='--orphan' # for first run
 git checkout $checkout_opts "$DIST_BRANCH"
 git rm -rf .
 mkdir -p "$DIST_DIR"
@@ -68,6 +65,7 @@ git push -u origin "$DIST_BRANCH"
 
 # Bump the version, then push said version.
 git checkout master
+git stash pop
 
 cp -r "$TMPDIR/$DIST_DIR" .
 

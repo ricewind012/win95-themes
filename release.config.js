@@ -17,6 +17,7 @@ export default {
 			"@semantic-release/git",
 			{
 				assets: ["package.json", "skin.json", "steam_import.css"],
+				message: "chore(release): ${nextRelease.version}",
 			},
 		],
 	],

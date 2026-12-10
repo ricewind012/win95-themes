@@ -48,7 +48,7 @@ export default {
 		postcssFunctions({ functions }),
 		postcssSassPlugin({
 			includePaths: ["src"],
-			silenceDeprecations: ["legacy-js-api", "mixed-decls", "moz-document"],
+			silenceDeprecations: ["legacy-js-api", "moz-document"],
 		}),
 		selectorReplacementPlugin({
 			ignore: [

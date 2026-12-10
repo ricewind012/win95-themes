@@ -9,14 +9,16 @@
 	},
 	"dependencies": {
 		"@csstools/postcss-sass": "^5.1.1",
-		"postcss-cli": "^11.0.1",
-		"postcss-discard-empty": "^7.0.1",
+		"postcss-cli": "^12.0.0",
+		"postcss-discard-empty": "^9.0.8",
 		"postcss-functions": "^4.0.2",
 		"postcss-scss": "^4.0.9",
 		"web-app-class-maps": "github:ricewind012/web-app-class-maps"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.4.7",
+		"@biomejs/biome": "2.6.10",
+		"@semantic-release/exec": "^7.1.0",
+		"@semantic-release/git": "^11.0.1",
 		"semantic-release": "^24.2.9"
 	}
 }
