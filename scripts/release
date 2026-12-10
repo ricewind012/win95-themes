@@ -14,12 +14,31 @@ git_branch_exists() {
 	git show-ref --verify --quiet "refs/heads/$1"
 }
 
+if [ "$GITHUB_ACTIONS" != true ]; then
+	log 'this script is ci-only'
+	exit 2
+fi
+
 next_ver=$1
 commit_msg="chore(release): $next_ver"
 
-# Compile again in case I forget.
-for i in discord steam vscode; do
+for i in discord fluxer steam vscode; do
 	bun run build "$i"
+
+	# https://github.com/fluxerapp/fluxer/blob/3aa9eb476e51cf656d1e0bf77634bdfeb4485ccf/fluxer_app/src/features/theme/utils/ThemeCssUtils.ts#L8
+	if [ "$i" = fluxer ]; then
+		fluxer_header="/**
+ * @name Windows 95
+ * @description A Windows 95 look
+ * @author 2fabd1d976b3e3c4254abece6719e4e4#3688
+ * @version $next_ver
+ * @tags Retro
+ */
+"
+		file=$DIST_DIR/fluxer.css
+		content=$(cat "$file")
+		printf '%s\n%s\n' "$fluxer_header" "$content" > "$file"
+	fi
 done
 for i in agent author global; do
 	bun run build firefox "$i"

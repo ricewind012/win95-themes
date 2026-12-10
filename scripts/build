@@ -3,22 +3,7 @@
 DIST_DIR=dist
 SRC_DIR=src
 
-# https://github.com/fluxerapp/fluxer/blob/3aa9eb476e51cf656d1e0bf77634bdfeb4485ccf/fluxer_app/src/features/theme/utils/ThemeCssUtils.ts#L8
-case $1 in
-	fluxer)
-		header='/**
- * @name Windows 95
- * @description A Windows 95 look
- * @author 2fabd1d976b3e3c4254abece6719e4e4#3688
- * @version 2.3.0
- * @tags Retro
- */
-'
-	;;
-esac
-
 generate_index() {
-	[ "$header" ] && printf '%s\n' "$header"
 	for dir in $(find "$SRC_DIR/$1" -type d); do
 		for file in "$dir/"*.scss; do
 			case $file in "$dir/*.scss"|*/index.scss)
