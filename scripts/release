@@ -1,14 +1,9 @@
 #!/bin/sh -e
 
-# Reason this is a separate script is that CI is *not* going to download Steam,
-# run it, generate a class map, etc. It already takes ages with npm packages...
-
 : "${TMPDIR:=/tmp}"
-export GH_TOKEN=$(gh auth token)
 
 DIST_BRANCH=dist
 DIST_DIR=dist
-JASONS='package.json skin.json'
 STEAM_IMPORT_FILE=steam_import.css
 
 log() {
@@ -19,20 +14,8 @@ git_branch_exists() {
 	git show-ref --verify --quiet "refs/heads/$1"
 }
 
-while IFS= read -r line; do case $line in
-	*'The next release version'*)
-		next=${line##*is }
-		break
-	;;
-
-	*'There are no relevant changes'*)
-		log 'nothing to release!'
-		exit 1
-	;;
-esac; done <<-EOF
-$(bunx semantic-release --dry-run --no-ci 2>/dev/null)
-EOF
-commit_msg="chore(release): ${next:=1.0.0}" # for first run
+next_ver=$1
+commit_msg="chore(release): $next_ver"
 
 # Compile again in case I forget.
 for i in discord steam vscode; do
@@ -74,18 +57,9 @@ repo_url=${repo_url#'https://github.com/'}
 printf '@import url("https://rawcdn.githack.com/%s/%s/%s/steam.css");\n' \
 	"$repo_url" "$last_dist_commit" "$DIST_DIR" > "$STEAM_IMPORT_FILE"
 
-for file in $JASONS; do
-	sed -i "s/\"version\": \".*\"/\"version\": \"$next\"/" "$file"
+for file in package.json skin.json; do
+	sed -i "s/\"version\": \".*\"/\"version\": \"$next_ver\"/" "$file"
 done
-
-bunx semantic-release --no-ci --plugins '
-	@semantic-release/commit-analyzer,
-	@semantic-release/release-notes-generator,
-	@semantic-release/github
-'
-git add $JASONS "$STEAM_IMPORT_FILE"
-git commit -m "$commit_msg"
-git push
 
 set +x
 log 'success!'
