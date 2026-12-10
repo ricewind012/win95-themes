@@ -18,10 +18,7 @@ case $1 in
 esac
 
 generate_index() {
-	# header
 	[ "$header" ] && printf '%s\n' "$header"
-	printf '// DO NOT EDIT! Generated with "npm run build".\n\n'
-
 	for dir in $(find "$SRC_DIR/$1" -type d); do
 		for file in "$dir/"*.scss; do
 			case $file in "$dir/*.scss"|*/index.scss)

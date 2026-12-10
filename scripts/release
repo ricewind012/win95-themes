@@ -19,10 +19,10 @@ commit_msg="chore(release): $next_ver"
 
 # Compile again in case I forget.
 for i in discord steam vscode; do
-	npm run build "$i"
+	bun run build "$i"
 done
 for i in agent author global; do
-	npm run build firefox "$i"
+	bun run build firefox "$i"
 done
 
 # I don't know git, so in case it fucks up...

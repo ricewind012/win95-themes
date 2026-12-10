@@ -28,8 +28,8 @@ Pass `-p` after `--` to apply patches to the app, if any.
 ## Building
 
 ```sh
-npm i
-npm run build steam # discord/steam/vscode
+bun i
+bun run build steam # discord/steam/vscode
 # or for firefox:
-npm run build firefox agent/author/global
+bun run build firefox agent/author/global
 ```

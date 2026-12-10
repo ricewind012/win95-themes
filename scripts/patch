@@ -1,8 +1,7 @@
 #!/usr/bin/env bun
 
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const THEME_ITEM_HEIGHT = 16;
 const VSCODE_ITEM_HEIGHT = 22;
@@ -10,14 +9,14 @@ const VSCODE_ITEM_HEIGHT = 22;
 const vscodeDir = [
 	"/usr/lib/code", // OSS
 	"/usr/share/code/resources/app", // Proprietary
-].find((e) => fs.existsSync(e));
+].find((e) => existsSync(e));
 
 const prog = process.argv[2];
 let file = "";
 let patches = [];
 switch (prog) {
 	case "vscode":
-		file = path.join(vscodeDir, "out/vs/workbench/workbench.desktop.main.js");
+		file = join(vscodeDir, "out/vs/workbench/workbench.desktop.main.js");
 		patches = [
 			// I. List item height
 			[
@@ -46,7 +45,7 @@ switch (prog) {
 	case "steam": {
 		const fill = (n) => Array(n.length).fill("0").join("");
 
-		file = path.join(
+		file = join(
 			process.env.HOME,
 			".steam",
 			"steam",
@@ -77,9 +76,9 @@ switch (prog) {
 	}
 }
 
-let content = fs.readFileSync(file).toString();
-fs.writeFileSync(`${file}.bak`, content);
+let content = readFileSync(file, "utf8");
+writeFileSync(`${file}.bak`, content);
 for (const [a, b] of patches) {
 	content = content.replace(a, b);
 }
-fs.writeFileSync(file, content);
+writeFileSync(file, content);
