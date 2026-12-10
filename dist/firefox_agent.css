@@ -9,8 +9,8 @@
   }
   slider {
     background: var(--checkerboard) !important;
-    width: var(--scrollbar-size) !important;
     height: var(--scrollbar-size) !important;
+    width: var(--scrollbar-size) !important;
     appearance: none !important;
   }
   scrollbarbutton {
@@ -20,13 +20,15 @@
     background-repeat: no-repeat !important;
     background-size: 1px 1px !important;
     box-shadow: var(--border-scrollbar-button-raised) !important;
-    width: var(--scrollbar-size) !important;
     height: var(--scrollbar-size) !important;
-    appearance: none !important;
+    width: var(--scrollbar-size) !important;
   }
   scrollbarbutton:active {
     --offset: 1px !important;
     box-shadow: var(--border-button-sunken-alt) !important;
+  }
+  scrollbarbutton {
+    appearance: none !important;
   }
   scrollbarbutton[type=decrement] {
     --arrow:

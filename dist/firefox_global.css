@@ -123,6 +123,74 @@
   --color-inactive-caption-text: var(--color-button-face);
   --color-menubar: var(--color-button-face);
   --color-menubar-text: var(--color-button-text);
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --color-button-face: #c0c0c0;
+    --color-button-text: #000;
+    --color-button-highlight: #fff;
+    --color-button-light: #dfdfdf;
+    --color-button-shadow: #808080;
+    --color-button-shadow-dark: #000;
+    --color-window: #fff;
+    --color-window-text: #000;
+    --color-active-caption-bg-start: #000080;
+    --color-active-caption-bg-end: #000080;
+    --color-active-caption-text: #fff;
+    --color-highlight: #000080;
+    --color-highlight-border: #ff0;
+    --color-highlight-text: #fff;
+    --color-tooltip: #ffffe1;
+    --color-tooltip-text: #000;
+    --color-gray-text: #87888f;
+    --color-link: #00f;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root) {
+    --color-button-face: #252525;
+    --color-button-text: #ccc;
+    --color-button-highlight: #808080;
+    --color-button-light: #252525;
+    --color-button-shadow: #505050;
+    --color-button-shadow-dark: #000;
+    --color-window: #121212;
+    --color-window-text: #ccc;
+    --color-active-caption-bg-start: #ccc;
+    --color-active-caption-bg-end: #ccc;
+    --color-active-caption-text: #252525;
+    --color-highlight: #ccc;
+    --color-highlight-border: #7f7f00;
+    --color-highlight-text: #252525;
+    --color-tooltip: #252525;
+    --color-tooltip-text: #ccc;
+    --color-gray-text: #808080;
+    --color-link: #8080ff;
+  }
+}
+@media (forced-colors: active) {
+  :where(:root) {
+    --color-button-face: ButtonFace;
+    --color-button-text: ButtonText;
+    --color-button-highlight: ButtonText;
+    --color-button-light: ButtonText;
+    --color-button-shadow: ButtonText;
+    --color-button-shadow-dark: ButtonText;
+    --color-window: ButtonFace;
+    --color-window-text: ButtonText;
+    --color-active-caption-bg-start: Highlight;
+    --color-active-caption-bg-end: Highlight;
+    --color-active-caption-text: HighlightText;
+    --color-highlight: Highlight;
+    --color-highlight-border: Highlight;
+    --color-highlight-text: HighlightText;
+    --color-tooltip: Canvas;
+    --color-tooltip-text: CanvasText;
+    --color-gray-text: GrayText;
+    --color-link: LinkText;
+  }
+}
+:where(:root) {
   /**
    * Text
    *
@@ -140,7 +208,6 @@
   	"Tahoma", "Arial", "Verdana", "MS Sans Serif", "MS Reference Sans Serif",
   	sans-serif;
   --text-ui-size: 8pt;
-  --text-ui-size: 11px;
   --text-ui: var(--text-ui-size) / var(--text-line) var(--text-ui-font);
   --text-monospace-font:
   	"MS Gothic", "MS Mincho", "SimSun", "Less Perfect DOS VGA", monospace;
@@ -248,72 +315,6 @@
   color-scheme: light dark;
   font: var(--text-ui);
 }
-@media (prefers-color-scheme: light) {
-  :where(:root) {
-    --color-button-face: #c0c0c0;
-    --color-button-text: #000;
-    --color-button-highlight: #fff;
-    --color-button-light: #dfdfdf;
-    --color-button-shadow: #808080;
-    --color-button-shadow-dark: #000;
-    --color-window: #fff;
-    --color-window-text: #000;
-    --color-active-caption-bg-start: #000080;
-    --color-active-caption-bg-end: #000080;
-    --color-active-caption-text: #fff;
-    --color-highlight: #000080;
-    --color-highlight-border: #ff0;
-    --color-highlight-text: #fff;
-    --color-tooltip: #ffffe1;
-    --color-tooltip-text: #000;
-    --color-gray-text: #87888f;
-    --color-link: #00f;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  :where(:root) {
-    --color-button-face: #252525;
-    --color-button-text: #ccc;
-    --color-button-highlight: #808080;
-    --color-button-light: #252525;
-    --color-button-shadow: #505050;
-    --color-button-shadow-dark: #000;
-    --color-window: #121212;
-    --color-window-text: #ccc;
-    --color-active-caption-bg-start: #ccc;
-    --color-active-caption-bg-end: #ccc;
-    --color-active-caption-text: #252525;
-    --color-highlight: #ccc;
-    --color-highlight-border: #7f7f00;
-    --color-highlight-text: #252525;
-    --color-tooltip: #252525;
-    --color-tooltip-text: #ccc;
-    --color-gray-text: #808080;
-    --color-link: #8080ff;
-  }
-}
-@media (forced-colors: active) {
-  :where(:root) {
-    --color-button-face: ButtonFace;
-    --color-button-text: ButtonText;
-    --color-button-highlight: ButtonText;
-    --color-button-light: ButtonText;
-    --color-button-shadow: ButtonText;
-    --color-button-shadow-dark: ButtonText;
-    --color-window: ButtonFace;
-    --color-window-text: ButtonText;
-    --color-active-caption-bg-start: Highlight;
-    --color-active-caption-bg-end: Highlight;
-    --color-active-caption-text: HighlightText;
-    --color-highlight: Highlight;
-    --color-highlight-border: Highlight;
-    --color-highlight-text: HighlightText;
-    --color-tooltip: Canvas;
-    --color-tooltip-text: CanvasText;
-    --color-gray-text: GrayText;
-    --color-link: LinkText;
-  }
-}
 
 :where(:root) {
   --tab-border-left:
@@ -363,17 +364,17 @@
 }
 
 * {
-  outline: none !important;
   border-radius: 0 !important;
   box-sizing: border-box !important;
+  outline: none !important;
   transition: none !important;
 }
 
 body {
+  box-sizing: border-box !important;
   font: var(--text-ui) !important;
   image-rendering: pixelated !important;
   margin: 0 !important;
-  box-sizing: border-box !important;
 }
 
 ::placeholder {
@@ -386,11 +387,18 @@ body {
   color: var(--color-highlight-text) !important;
 }
 
-::-webkit-scrollbar-button:start:increment,
-::-webkit-scrollbar-button:end:decrement {
-  display: none !important;
+input:where([type=email],
+[type=tel],
+[type=text],
+[type=password],
+[type=url],
+[type=number]):disabled,
+textarea:disabled {
+  --color-button-text: var(--color-button-shadow) !important;
+  --color-window: var(--color-button-face) !important;
+  --color-window-text: var(--color-gray-text) !important;
+  text-shadow: 1px 1px var(--color-button-highlight) !important;
 }
-
 input:where([type=email],
 [type=tel],
 [type=text],
@@ -399,58 +407,46 @@ input:where([type=email],
 [type=number]),
 textarea {
   appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
   border: none !important;
+  font: var(--text-ui) !important;
   margin: 0 !important;
+  outline: none !important;
   position: relative !important;
   background-color: var(--color-window) !important;
-  color: var(--color-window-text) !important;
   box-shadow: var(--border-field) !important;
+  color: var(--color-window-text) !important;
   padding: calc(var(--border-size) + var(--input-spacing)) !important;
   min-height: unset !important;
 }
-input:where([type=email],
-[type=tel],
-[type=text],
-[type=password],
-[type=url],
-[type=number]):disabled,
-textarea:disabled {
+
+moz-box-button:disabled {
+  --color-button-text: var(--color-button-shadow) !important;
   --color-window: var(--color-button-face) !important;
   --color-window-text: var(--color-gray-text) !important;
-  --color-button-text: var(--color-button-shadow) !important;
   text-shadow: 1px 1px var(--color-button-highlight) !important;
 }
-
 moz-box-button {
   appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
   border: none !important;
+  font: var(--text-ui) !important;
   margin: 0 !important;
+  outline: none !important;
   position: relative !important;
   background-color: var(--color-button-face) !important;
-  color: var(--color-button-text) !important;
   box-shadow: var(--border-button-raised) !important;
-  padding: var(--button-spacing) !important;
+  color: var(--color-button-text) !important;
   min-width: var(--button-min-width) !important;
-}
-moz-box-button:disabled {
-  --color-window: var(--color-button-face) !important;
-  --color-window-text: var(--color-gray-text) !important;
-  --color-button-text: var(--color-button-shadow) !important;
-  text-shadow: 1px 1px var(--color-button-highlight) !important;
+  padding: var(--button-spacing) !important;
 }
 moz-box-button:focus {
+  box-shadow: var(--border-button-focused) !important;
   outline: dotted 1px var(--color-button-text) !important;
   outline-offset: calc(var(--button-spacing) * -1) !important;
-  box-shadow: var(--border-button-focused) !important;
 }
 moz-box-button:active {
+  box-shadow: var(--border-button-sunken) !important;
   color: transparent !important;
   text-shadow: 1px 1px var(--color-button-text) !important;
-  box-shadow: var(--border-button-sunken) !important;
 }
 
 [href="chrome://global/content/elements/moz-box-button.css"] ~ .button {
@@ -465,34 +461,34 @@ moz-box-button:active {
   justify-content: center !important;
 }
 
-moz-button {
-  appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
-  border: none !important;
-  margin: 0 !important;
-  position: relative !important;
-  background-color: var(--color-button-face) !important;
-  color: var(--color-button-text) !important;
-  box-shadow: var(--border-button-raised) !important;
-  padding: var(--button-spacing) !important;
-  min-width: var(--button-min-width) !important;
-}
 moz-button:disabled {
+  --color-button-text: var(--color-button-shadow) !important;
   --color-window: var(--color-button-face) !important;
   --color-window-text: var(--color-gray-text) !important;
-  --color-button-text: var(--color-button-shadow) !important;
   text-shadow: 1px 1px var(--color-button-highlight) !important;
 }
+moz-button {
+  appearance: none !important;
+  border: none !important;
+  font: var(--text-ui) !important;
+  margin: 0 !important;
+  outline: none !important;
+  position: relative !important;
+  background-color: var(--color-button-face) !important;
+  box-shadow: var(--border-button-raised) !important;
+  color: var(--color-button-text) !important;
+  min-width: var(--button-min-width) !important;
+  padding: var(--button-spacing) !important;
+}
 moz-button:focus {
+  box-shadow: var(--border-button-focused) !important;
   outline: dotted 1px var(--color-button-text) !important;
   outline-offset: calc(var(--button-spacing) * -1) !important;
-  box-shadow: var(--border-button-focused) !important;
 }
 moz-button:active {
+  box-shadow: var(--border-button-sunken) !important;
   color: transparent !important;
   text-shadow: 1px 1px var(--color-button-text) !important;
-  box-shadow: var(--border-button-sunken) !important;
 }
 moz-button[iconsrc="chrome://global/skin/icons/close.svg"] {
   --button-img: var(--icon-normal-clear) !important;
@@ -504,9 +500,8 @@ moz-button[type~=icon] {
   --button-size-icon: 0px !important;
   --icon-size: 0px !important;
   --offset-click: 0px !important;
-  min-width: var(--icon-button-width) !important;
   height: var(--icon-button-height) !important;
-  padding: 0 !important;
+  min-width: var(--icon-button-width) !important;
 }
 moz-button[type~=icon][aria-pressed=true], moz-button[type~=icon]:active {
   --offset-click: 1px !important;
@@ -514,15 +509,16 @@ moz-button[type~=icon][aria-pressed=true], moz-button[type~=icon]:active {
   box-shadow: var(--border-button-sunken) !important;
 }
 moz-button[type~=icon]::before {
-  content: "" !important;
-  position: absolute !important;
-  top: var(--offset-click) !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: var(--offset-click) !important;
   background: var(--button-img) no-repeat !important;
   background-position: var(--button-img-pos, center) !important;
   background-size: var(--button-img-size, auto) !important;
+  content: "" !important;
+  inset-block: var(--offset-click) 0 !important;
+  inset-inline: var(--offset-click) 0 !important;
+  position: absolute !important;
+}
+moz-button[type~=icon] {
+  padding: 0 !important;
 }
 moz-button::part(button) {
   all: unset !important;
@@ -546,110 +542,116 @@ moz-radio {
 #input.toggle-button {
   --color-to-change: var(--color-window) !important;
   appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
   border: none !important;
+  font: var(--text-ui) !important;
   margin: 0 !important;
+  outline: none !important;
   position: relative !important;
-  width: var(--sel-button-size) !important;
   height: var(--sel-button-size) !important;
-  background-color: var(--color-to-change) !important;
-  box-shadow: var(--border-field) !important;
-  --control-img: var(--icon-mono-checkmark) !important;
-  --control-img-size: 7px 7px !important;
-  --control-img-pos: 3px 3px !important;
+  width: var(--sel-button-size) !important;
 }
 #input.toggle-button[aria-pressed=true]::before {
+  background-color: var(--color-window-text) !important;
   content: "" !important;
-  position: absolute !important;
   inset: 0 !important;
   mask: var(--control-img) no-repeat !important;
-  mask-size: var(--control-img-size) !important;
   mask-position: var(--control-img-pos) !important;
-  background-color: var(--color-window-text) !important;
+  mask-size: var(--control-img-size) !important;
+  position: absolute !important;
 }
 #input.toggle-button :disabled, #input.toggle-button:active {
   --color-to-change: var(--color-button-face) !important;
   --color-window-text: var(--color-gray-text) !important;
 }
+#input.toggle-button {
+  --control-img: var(--icon-mono-checkmark) !important;
+  --control-img-pos: 3px 3px !important;
+  --control-img-size: 7px 7px !important;
+  background-color: var(--color-to-change) !important;
+  box-shadow: var(--border-field) !important;
+}
 #input[type=checkbox] {
   --color-to-change: var(--color-window) !important;
   appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
   border: none !important;
+  font: var(--text-ui) !important;
   margin: 0 !important;
+  outline: none !important;
   position: relative !important;
-  width: var(--sel-button-size) !important;
   height: var(--sel-button-size) !important;
-  background-color: var(--color-to-change) !important;
-  box-shadow: var(--border-field) !important;
-  --control-img: var(--icon-mono-checkmark) !important;
-  --control-img-size: 7px 7px !important;
-  --control-img-pos: 3px 3px !important;
+  width: var(--sel-button-size) !important;
 }
 #input[type=checkbox]:checked::before {
+  background-color: var(--color-window-text) !important;
   content: "" !important;
-  position: absolute !important;
   inset: 0 !important;
   mask: var(--control-img) no-repeat !important;
-  mask-size: var(--control-img-size) !important;
   mask-position: var(--control-img-pos) !important;
-  background-color: var(--color-window-text) !important;
+  mask-size: var(--control-img-size) !important;
+  position: absolute !important;
 }
 #input[type=checkbox] :disabled, #input[type=checkbox]:active {
   --color-to-change: var(--color-button-face) !important;
   --color-window-text: var(--color-gray-text) !important;
 }
+#input[type=checkbox] {
+  --control-img: var(--icon-mono-checkmark) !important;
+  --control-img-pos: 3px 3px !important;
+  --control-img-size: 7px 7px !important;
+  background-color: var(--color-to-change) !important;
+  box-shadow: var(--border-field) !important;
+}
 #input[type=radio] {
   --color-to-change: var(--color-window) !important;
   appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
   border: none !important;
+  font: var(--text-ui) !important;
   margin: 0 !important;
+  outline: none !important;
   position: relative !important;
-  width: var(--sel-button-size) !important;
   height: var(--sel-button-size) !important;
-  background: linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 5px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 6px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 7px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 8px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 3px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 4px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 5px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 6px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 7px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 8px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 9px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 10px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 3px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 4px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 9px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 10px 3px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 3px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 4px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 3px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 4px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 10px 4px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 4px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 5px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 5px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 5px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 5px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 6px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 6px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 6px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 6px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 7px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 7px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 7px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 7px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 8px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 8px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 8px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 8px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 9px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 3px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 9px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 10px 9px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 9px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 3px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 4px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 9px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 10px 10px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 10px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 3px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 4px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 5px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 6px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 7px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 8px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 9px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 10px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 5px 12px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 6px 12px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 7px 12px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 8px 12px !important;
-  background-repeat: no-repeat !important;
-  background-size: 1px 1px !important;
-  --control-img: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0IDQiPjxzdHlsZT5yZWN0e2hlaWdodDoxcHh9PC9zdHlsZT48cmVjdCB4PSIxIiB3aWR0aD0iMiIvPjxyZWN0IHk9IjEiIHdpZHRoPSI0Ii8+PHJlY3QgeT0iMiIgd2lkdGg9IjQiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMiIvPjwvc3ZnPgo=") !important;
-  --control-img-size: 4px 4px !important;
-  --control-img-pos: 5px 5px !important;
+  width: var(--sel-button-size) !important;
 }
 #input[type=radio]:checked::before {
+  background-color: var(--color-window-text) !important;
   content: "" !important;
-  position: absolute !important;
   inset: 0 !important;
   mask: var(--control-img) no-repeat !important;
-  mask-size: var(--control-img-size) !important;
   mask-position: var(--control-img-pos) !important;
-  background-color: var(--color-window-text) !important;
+  mask-size: var(--control-img-size) !important;
+  position: absolute !important;
 }
 #input[type=radio]:disabled, #input[type=radio]:active {
   --color-to-change: var(--color-button-face) !important;
   --color-window-text: var(--color-gray-text) !important;
 }
+#input[type=radio] {
+  background: linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 5px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 6px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 7px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 8px 1px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 3px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 4px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 5px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 6px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 7px 2px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 8px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 9px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 10px 2px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 3px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 4px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 3px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 9px 3px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 10px 3px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 3px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 4px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 3px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 4px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 4px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 10px 4px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 4px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 5px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 5px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 5px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 5px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 5px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 6px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 6px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 6px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 6px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 6px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 7px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 7px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 7px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 7px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 7px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 1px 8px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 2px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 3px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 8px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 10px 8px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 11px 8px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 12px 8px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 9px, linear-gradient(90deg, var(--color-button-shadow-dark) 1px, var(--color-button-shadow-dark)) 3px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 4px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 9px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 9px 9px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 10px 9px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 9px, linear-gradient(90deg, var(--color-gray-text) 1px, var(--color-gray-text)) 2px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 3px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 4px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 5px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 6px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 7px 10px, linear-gradient(90deg, var(--color-to-change) 1px, var(--color-to-change)) 8px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 9px 10px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 10px 10px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 11px 10px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 3px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 4px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 5px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 6px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 7px 11px, linear-gradient(90deg, var(--color-button-face) 1px, var(--color-button-face)) 8px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 9px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 10px 11px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 5px 12px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 6px 12px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 7px 12px, linear-gradient(90deg, var(--color-window) 1px, var(--color-window)) 8px 12px !important;
+  background-repeat: no-repeat !important;
+  background-size: 1px 1px !important;
+  --control-img: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0IDQiPjxzdHlsZT5yZWN0e2hlaWdodDoxcHh9PC9zdHlsZT48cmVjdCB4PSIxIiB3aWR0aD0iMiIvPjxyZWN0IHk9IjEiIHdpZHRoPSI0Ii8+PHJlY3QgeT0iMiIgd2lkdGg9IjQiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMiIvPjwvc3ZnPgo=") !important;
+  --control-img-pos: 5px 5px !important;
+  --control-img-size: 4px 4px !important;
+}
+#input[type=search]:disabled {
+  --color-button-text: var(--color-button-shadow) !important;
+  --color-window: var(--color-button-face) !important;
+  --color-window-text: var(--color-gray-text) !important;
+  text-shadow: 1px 1px var(--color-button-highlight) !important;
+}
 #input[type=search] {
   appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
   border: none !important;
+  font: var(--text-ui) !important;
   margin: 0 !important;
+  outline: none !important;
   position: relative !important;
   background-color: var(--color-window) !important;
-  color: var(--color-window-text) !important;
   box-shadow: var(--border-field) !important;
+  color: var(--color-window-text) !important;
   padding: calc(var(--border-size) + var(--input-spacing)) !important;
   background-image: none !important;
   min-width: 150px !important;
-}
-#input[type=search]:disabled {
-  --color-window: var(--color-button-face) !important;
-  --color-window-text: var(--color-gray-text) !important;
-  --color-button-text: var(--color-button-shadow) !important;
-  text-shadow: 1px 1px var(--color-button-highlight) !important;
 }
 
 moz-toggle {
@@ -660,46 +662,108 @@ moz-toggle {
   --toggle-dot-transform-x: unset !important;
 }
 
+panel-list {
+  background-color: var(--color-button-face) !important;
+  box-shadow: var(--border-window) !important;
+  color: var(--color-button-text) !important;
+  --window-spacing: 1px !important;
+  padding: calc(var(--border-size) + var(--window-spacing)) !important;
+  border: none !important;
+}
+panel-list hr {
+  --border-width: 0px !important;
+  --panel-separator-padding: 3px 0 4px 0 !important;
+  height: 1px !important;
+  box-shadow: inset 0 1px var(--color-button-highlight), 0 -1px var(--color-button-shadow) !important;
+}
+
+panel-item {
+  --panel-item-button-border-radius: 0px !important;
+  --panel-item-button-margin: 0px !important;
+  position: relative !important;
+}
+panel-item::part(button) {
+  color: var(--color-button-text) !important;
+  line-height: 1.25 !important;
+  padding: 2px 20px !important;
+  position: relative !important;
+}
+panel-item::part(button):focus-visible, panel-item::part(button):hover {
+  background-color: var(--color-highlight) !important;
+  color: var(--color-highlight-text) !important;
+}
+panel-item::part(button) {
+  background-image: none !important;
+  font: var(--text-ui) !important;
+}
+panel-item::part(button):disabled {
+  --color-button-text: var(--color-button-shadow) !important;
+  pointer-events: none !important;
+  text-shadow: 1px 1px var(--color-button-highlight) !important;
+}
+panel-item[checked]::before {
+  background-color: currentColor !important;
+  content: "" !important;
+  inset-block-start: 5px !important;
+  position: absolute !important;
+  height: 7px !important;
+  inset-inline-start: 6px !important;
+  mask: var(--icon-mono-checkmark) !important;
+  width: 7px !important;
+}
+panel-item[submenu]::after {
+  background-color: currentColor !important;
+  content: "" !important;
+  height: 7px !important;
+  inset-block-start: 4px !important;
+  inset-inline-end: 6px !important;
+  mask: var(--icon-mono-arrow-right) !important;
+  position: absolute !important;
+  width: 4px !important;
+}
+
 arrowscrollbox::part(overflow-start-indicator), arrowscrollbox::part(overflow-end-indicator) {
   display: none !important;
 }
 
 checkbox:not([hidden]) {
-  gap: var(--label-spacing) !important;
-  display: flex !important;
   align-items: center !important;
+  display: flex !important;
+  gap: var(--label-spacing) !important;
 }
 
 .checkbox-check {
   --color-to-change: var(--color-window) !important;
   appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
   border: none !important;
+  font: var(--text-ui) !important;
   margin: 0 !important;
+  outline: none !important;
   position: relative !important;
-  width: var(--sel-button-size) !important;
   height: var(--sel-button-size) !important;
-  background-color: var(--color-to-change) !important;
-  box-shadow: var(--border-field) !important;
-  --control-img: var(--icon-mono-checkmark) !important;
-  --control-img-size: 7px 7px !important;
-  --control-img-pos: 3px 3px !important;
-  appearance: none !important;
-  margin: 0 !important;
+  width: var(--sel-button-size) !important;
 }
 .checkbox-check[checked]::before {
+  background-color: var(--color-window-text) !important;
   content: "" !important;
-  position: absolute !important;
   inset: 0 !important;
   mask: var(--control-img) no-repeat !important;
-  mask-size: var(--control-img-size) !important;
   mask-position: var(--control-img-pos) !important;
-  background-color: var(--color-window-text) !important;
+  mask-size: var(--control-img-size) !important;
+  position: absolute !important;
 }
 .checkbox-check[disabled], .checkbox-check:active {
   --color-to-change: var(--color-button-face) !important;
   --color-window-text: var(--color-gray-text) !important;
+}
+.checkbox-check {
+  --control-img: var(--icon-mono-checkmark) !important;
+  --control-img-pos: 3px 3px !important;
+  --control-img-size: 7px 7px !important;
+  background-color: var(--color-to-change) !important;
+  box-shadow: var(--border-field) !important;
+  appearance: none !important;
+  margin: 0 !important;
 }
 .checkbox-check[checked] {
   list-style-image: var(--icon-mono-checkmark) !important;
@@ -718,9 +782,9 @@ splitter[orient=vertical] {
 }
 
 .toolbarbutton-badge, .toolbarbutton-icon {
+  inset-block-start: var(--offset) !important;
+  inset-inline-start: var(--offset) !important;
   position: relative !important;
-  top: var(--offset) !important;
-  left: var(--offset) !important;
 }
 
 .toolbarbutton-icon {
@@ -733,60 +797,62 @@ splitter[orient=vertical] {
 
 window[subdialog] dialog {
   background-color: var(--color-button-face) !important;
-  color: var(--color-button-text) !important;
   box-shadow: var(--border-window) !important;
+  color: var(--color-button-text) !important;
   --window-spacing: 1px !important;
   padding: calc(var(--border-size) + var(--window-spacing)) !important;
 }
 dialog #titleContainer {
+  align-items: center !important;
   background-image: linear-gradient(90deg, var(--color-inactive-caption-bg-start), var(--color-inactive-caption-bg-end)) !important;
   color: var(--color-inactive-caption-text) !important;
-  padding: 1px 2px !important;
+  display: flex !important;
   gap: var(--titlebar-spacing) !important;
   height: var(--titlebar-height) !important;
-  display: flex !important;
-  align-items: center !important;
-  margin: 0 !important;
-  max-width: unset !important;
+  padding: 1px 2px !important;
 }
 dialog #titleContainer {
   --color-inactive-caption-bg-start: var(--color-active-caption-bg-start) !important;
   --color-inactive-caption-bg-end: var(--color-active-caption-bg-end) !important;
   --color-inactive-caption-text: var(--color-active-caption-text) !important;
 }
+dialog #titleContainer {
+  margin: 0 !important;
+  max-width: unset !important;
+}
 
 .dialog-button-box {
   gap: var(--dialog-button-spacing) !important;
   margin: var(--messagebox-spacing) !important;
 }
-.dialog-button-box > button {
-  appearance: none !important;
-  outline: none !important;
-  font: var(--text-ui) !important;
-  border: none !important;
-  margin: 0 !important;
-  position: relative !important;
-  background-color: var(--color-button-face) !important;
-  color: var(--color-button-text) !important;
-  box-shadow: var(--border-button-raised) !important;
-  padding: var(--button-spacing) !important;
-  min-width: var(--button-min-width) !important;
-}
 .dialog-button-box > button:disabled {
+  --color-button-text: var(--color-button-shadow) !important;
   --color-window: var(--color-button-face) !important;
   --color-window-text: var(--color-gray-text) !important;
-  --color-button-text: var(--color-button-shadow) !important;
   text-shadow: 1px 1px var(--color-button-highlight) !important;
 }
+.dialog-button-box > button {
+  appearance: none !important;
+  border: none !important;
+  font: var(--text-ui) !important;
+  margin: 0 !important;
+  outline: none !important;
+  position: relative !important;
+  background-color: var(--color-button-face) !important;
+  box-shadow: var(--border-button-raised) !important;
+  color: var(--color-button-text) !important;
+  min-width: var(--button-min-width) !important;
+  padding: var(--button-spacing) !important;
+}
 .dialog-button-box > button:focus {
+  box-shadow: var(--border-button-focused) !important;
   outline: dotted 1px var(--color-button-text) !important;
   outline-offset: calc(var(--button-spacing) * -1) !important;
-  box-shadow: var(--border-button-focused) !important;
 }
 .dialog-button-box > button:active {
+  box-shadow: var(--border-button-sunken) !important;
   color: transparent !important;
   text-shadow: 1px 1px var(--color-button-text) !important;
-  box-shadow: var(--border-button-sunken) !important;
 }
 
 .dialogBox {
