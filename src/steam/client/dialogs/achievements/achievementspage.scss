@@ -5,6 +5,17 @@
 	display: none;
 }
 
+[style$="--gap: var(--spacing-4); --icon-size: 54px;"],
+[style$="--gap: var(--spacing-5); --icon-size: 54px;"] {
+	// Progress bar
+	[style*="--height: 10px;"] {
+		// Dimmed progress, upon hovering on group type progress
+		--color-dull-9: transparent;
+
+		@include controls.progress-bar($filled-sel: "&.Hack");
+	}
+}
+
 [style$="--gap: var(--spacing-4); --icon-size: 54px;"] {
 	--icon-size: inherit;
 
@@ -18,9 +29,14 @@
 		--dialog-offset: calc(var(--border-size) + var(--dialog-spacing));
 
 		--inset-inline: var(--dialog-offset);
+		// 1lh = "Achievements"
+		// --spacing-4 = Separator size
+		// --spacing-3 & --text-spacing = Flex gap
+		// 10px = Progress bar height
+		// --spacing-1 * 2 =
 		--inset-block-start: calc(
-			var(--dialog-offset) + var(--titlebar-height) + 32px + 11px +
-				var(--spacing-1) * 2
+			var(--dialog-offset) + var(--titlebar-height) + 1lh + var(--spacing-4) +
+				var(--spacing-3) + var(--text-spacing) + 10px + var(--spacing-1) * 2
 		);
 		--inset-block-end: calc(
 			var(--dialog-offset) + var(--statusbar-height) + var(--window-gap)
@@ -88,14 +104,6 @@
 				//	display: block;
 			}
 		}
-	}
-
-	// Progress bar
-	[style*="--height: 10px;"] {
-		// Dimmed progress, upon hovering on group type progress
-		--color-dull-9: transparent;
-
-		@include controls.progress-bar($filled-sel: "&.Hack");
 	}
 
 	// Group header

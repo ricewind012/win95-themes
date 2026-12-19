@@ -41,7 +41,7 @@
 	height: calc(100% - var(--titlebar-height));
 	padding: var(--dialog-spacing);
 
-	&#FitToContent {
+	&.FitToContent {
 		height: fit-content;
 		width: fit-content;
 
@@ -112,7 +112,9 @@
 	gap: 16px;
 	padding: 32px;
 
-	body:has(> [id="popup_target"] > :where(&, .OverlayTimeline)) {
+	body:has(
+		> [id="popup_target"] > div > div > div > :where(&, .OverlayTimeline)
+	) {
 		background-color: transparent;
 		box-shadow: none;
 		padding: 0;
@@ -130,7 +132,7 @@
 	);
 	--inset-block-end: calc(var(--dialog-offset) + var(--statusbar-height));
 	--inset: var(--inset-block-start) var(--inset-inline) var(--inset-block-end)
-		var(--inset-inline);
+	var(--inset-inline);
 
 	@include utils.content-container-alt;
 
