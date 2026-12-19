@@ -60,7 +60,7 @@
 }
 
 #NotificationsMenuScrollable {
-	--offset: var(--main-window-border-spacing);
+	--offset: calc(var(--border-size) + var(--window-spacing));
 	--inset-block-start: calc(
 		var(--offset) + var(--header-spacing) * 2 + 1rlh + var(--button-spacing) * 2
 	);
