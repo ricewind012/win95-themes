@@ -12,7 +12,9 @@
 	}
 
 	&#Combobox {
-		@include controls.combobox;
+		@include controls.combobox-button;
+
+		height: var(--icon-button-height);
 	}
 
 	&#IconButton {
